@@ -1562,3 +1562,10 @@ section h2.flow-in {
         font-size: 1.4rem;
     }
 }
+
+/* Smoothness polish */
+body { animation: pageFadeIn 0.5s ease-out; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+@keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.project-card, .skill-category, .flow-element, .navbar { will-change: transform; backface-visibility: hidden; }
+img { content-visibility: auto; }
+@media (prefers-reduced-motion: reduce) { body { animation: none; } }

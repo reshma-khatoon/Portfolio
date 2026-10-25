@@ -148,6 +148,8 @@ function handleRevealAnimations() {
 
 function handleActiveNav() {
     let isScrollTicking = false;
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
     window.addEventListener('scroll', () => {
         if (!isScrollTicking) {
             window.requestAnimationFrame(() => {
@@ -159,7 +161,6 @@ function handleActiveNav() {
                 }
 
                 let current = '';
-                const sections = document.querySelectorAll('section[id]');
                 sections.forEach((section) => {
                     const sectionTop = section.offsetTop;
                     if (currentScroll >= sectionTop - 200) {
@@ -167,19 +168,16 @@ function handleActiveNav() {
                     }
                 });
 
-                document.querySelectorAll('.nav-links a').forEach((link) => {
-                    link.classList.remove('active');
+                navAnchors.forEach((link) => {
                     const href = link.getAttribute('href');
-                    if (href && href.includes(current)) {
-                        link.classList.add('active');
-                    }
+                    link.classList.toggle('active', Boolean(href && href.includes(current)));
                 });
 
                 isScrollTicking = false;
             });
             isScrollTicking = true;
         }
-    });
+    }, { passive: true });
 }
 
 function initContactForm() {
