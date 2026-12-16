@@ -845,6 +845,10 @@ section h2::after {
     position: relative;
 }
 
+.wedding-preview {
+    background: linear-gradient(135deg, #f8dce8 0%, #e8defa 52%, #dceffa 100%);
+}
+
 .wedding-card-bow {
     position: absolute;
     top: 12px;
@@ -863,9 +867,9 @@ section h2::after {
 .wedding-card-bow::after {
     content: '';
     position: absolute;
-    top: -2px;
-    width: 13px;
-    height: 10px;
+    top: -3px;
+    width: 15px;
+    height: 12px;
     border: 1px solid #bd9955;
     border-radius: 75% 35% 65% 35%;
     background: linear-gradient(135deg, #b83a4e 0%, #7c1f32 52%, #481320 100%);
@@ -873,12 +877,12 @@ section h2::after {
 }
 
 .wedding-card-bow::before {
-    right: 4px;
+    right: 5px;
     transform: rotate(25deg);
 }
 
 .wedding-card-bow::after {
-    left: 4px;
+    left: 5px;
     transform: scaleX(-1) rotate(25deg);
 }
 
