@@ -4,8 +4,12 @@ const themeToggleBtn = document.getElementById('themeToggle');
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 const navbar = document.querySelector('.navbar');
+const reducedMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let backgroundResizeFrame = null;
 
 function createStarfield() {
+    if (reducedMotionPreference.matches) return;
+
     let layer = document.getElementById('starfield');
     if (!layer) {
         layer = document.createElement('div');
@@ -13,8 +17,10 @@ function createStarfield() {
         document.body.insertBefore(layer, document.body.firstChild);
     }
 
-    layer.innerHTML = '';
     const count = Math.min(28, Math.max(18, Math.floor(window.innerWidth / 34)));
+    if (layer.dataset.count === String(count) && layer.childElementCount === count) return;
+
+    layer.replaceChildren();
 
     for (let i = 0; i < count; i += 1) {
         const star = document.createElement('span');
@@ -38,14 +44,18 @@ function createStarfield() {
         star.style.opacity = `${0.2 + Math.random() * 0.8}`;
         layer.appendChild(star);
     }
+
+    layer.dataset.count = String(count);
 }
 
 function createParticles() {
     const container = document.getElementById('particle-container');
-    if (!container) return;
+    if (!container || reducedMotionPreference.matches) return;
 
-    container.innerHTML = '';
     const particleCount = Math.min(10, Math.max(6, Math.floor(window.innerWidth / 90)));
+    if (container.dataset.count === String(particleCount) && container.childElementCount === particleCount) return;
+
+    container.replaceChildren();
 
     for (let i = 0; i < particleCount; i += 1) {
         const particle = document.createElement('div');
@@ -65,6 +75,8 @@ function createParticles() {
         particle.style.setProperty('--drift', `${drift}px`);
         container.appendChild(particle);
     }
+
+    container.dataset.count = String(particleCount);
 }
 
 function getInitialTheme() {
@@ -117,7 +129,7 @@ function handleSmoothScroll() {
             const target = document.querySelector(anchor.getAttribute('href'));
             if (target) {
                 const targetTop = target.getBoundingClientRect().top + window.scrollY - 90;
-                window.scrollTo({ top: targetTop, behavior: 'smooth' });
+                window.scrollTo({ top: targetTop, behavior: reducedMotionPreference.matches ? 'auto' : 'smooth' });
                 if (navLinks) navLinks.classList.remove('active');
                 if (hamburger) hamburger.classList.remove('active');
             }
@@ -126,6 +138,8 @@ function handleSmoothScroll() {
 }
 
 function handleRevealAnimations() {
+    if (reducedMotionPreference.matches) return;
+
     const flowElements = document.querySelectorAll('.project-card, .skill-category, .about-text, .about-info, .contact-item, section h2, .hero-content, .hero-avatar, .about-image, .about-text-section');
     flowElements.forEach((element) => {
         element.classList.add('flow-element');
@@ -148,18 +162,13 @@ function handleRevealAnimations() {
 
 function handleActiveNav() {
     let isScrollTicking = false;
+    let lastNavbarScrolled = null;
     const sections = document.querySelectorAll('section[id]');
     const navAnchors = document.querySelectorAll('.nav-links a');
     window.addEventListener('scroll', () => {
         if (!isScrollTicking) {
             window.requestAnimationFrame(() => {
                 const currentScroll = window.pageYOffset || window.scrollY;
-                if (navbar) {
-                    navbar.style.boxShadow = currentScroll > 100
-                        ? '0 10px 24px rgba(2, 8, 23, 0.12)'
-                        : '0 2px 12px rgba(2, 8, 23, 0.08)';
-                }
-
                 let current = '';
                 sections.forEach((section) => {
                     const sectionTop = section.offsetTop;
@@ -172,6 +181,14 @@ function handleActiveNav() {
                     const href = link.getAttribute('href');
                     link.classList.toggle('active', Boolean(href && href.includes(current)));
                 });
+
+                const navbarScrolled = currentScroll > 100;
+                if (navbar && navbarScrolled !== lastNavbarScrolled) {
+                    navbar.style.boxShadow = navbarScrolled
+                        ? '0 10px 24px rgba(2, 8, 23, 0.12)'
+                        : '0 2px 12px rgba(2, 8, 23, 0.08)';
+                    lastNavbarScrolled = navbarScrolled;
+                }
 
                 isScrollTicking = false;
             });
@@ -207,6 +224,8 @@ function initContactForm() {
 }
 
 function initSkillProgress() {
+    if (reducedMotionPreference.matches) return;
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -229,6 +248,11 @@ function initCounters() {
     const animateCounter = (element) => {
         const target = Number(element.dataset.target || 0);
         const suffix = element.dataset.suffix || '';
+        if (reducedMotionPreference.matches) {
+            element.textContent = `${target}${suffix}`;
+            return;
+        }
+
         const duration = 1200;
         const start = 0;
         const startTime = performance.now();
@@ -279,7 +303,7 @@ function initAudio() {
     }
 
     const clickAudio = new Audio(audioPath);
-    clickAudio.preload = 'auto';
+    clickAudio.preload = 'none';
     clickAudio.volume = 0.5;
 
     document.addEventListener('click', () => {
@@ -290,6 +314,16 @@ function initAudio() {
             // Ignore audio errors silently.
         }
     }, true);
+}
+
+function scheduleBackgroundResize() {
+    if (backgroundResizeFrame !== null) return;
+
+    backgroundResizeFrame = window.requestAnimationFrame(() => {
+        backgroundResizeFrame = null;
+        createStarfield();
+        createParticles();
+    });
 }
 
 function init() {
@@ -304,10 +338,7 @@ function init() {
     initCounters();
     initThemeToggle();
     initAudio();
-    window.addEventListener('resize', () => {
-        createStarfield();
-        createParticles();
-    });
+    window.addEventListener('resize', scheduleBackgroundResize, { passive: true });
 }
 
 if (document.readyState === 'loading') {

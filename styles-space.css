@@ -86,14 +86,12 @@ body::after {
   box-shadow: 0 0 10px rgba(255,255,255,0.25);
   animation: twinkleMove var(--duration, 8s) ease-in-out infinite alternate;
   opacity: 0.45;
-  will-change: opacity, transform;
 }
 
 .particle {
   position: absolute;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0.06) 55%, transparent 100%);
-  will-change: transform, opacity;
   animation: particleDrift var(--duration, 18s) linear infinite;
   animation-delay: var(--delay, 0s);
   opacity: 0;

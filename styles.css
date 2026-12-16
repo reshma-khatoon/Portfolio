@@ -8,6 +8,7 @@ html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
     overscroll-behavior-y: none;
+    overflow-x: clip;
 }
 
 :root {
@@ -103,9 +104,6 @@ body {
     overscroll-behavior-y: none;
     scroll-behavior: smooth;
     transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), background-image var(--transition-base);
-    will-change: background-color, color, transform;
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
 }
 
 
@@ -203,7 +201,6 @@ body::before {
     color: var(--text-color);
     font-weight: 500;
     transition: color var(--transition-base), transform var(--transition-base), opacity var(--transition-base);
-    will-change: transform, color;
 }
 
 .nav-links a:hover,
@@ -284,7 +281,6 @@ body::before {
     text-align: left;
     position: relative;
     z-index: 2;
-    will-change: transform, opacity;
 }
 
 .hero-content h1 {
@@ -415,7 +411,6 @@ body::before {
     box-shadow: 0 32px 70px rgba(0, 0, 0, 0.3);
     object-fit: cover;
     transition: transform var(--transition-slow), box-shadow var(--transition-slow), filter var(--transition-slow), border-color var(--transition-slow);
-    will-change: transform;
 }
 
 .avatar-image:hover {
@@ -438,7 +433,6 @@ body::before {
     cursor: pointer;
     font-size: 0.95rem;
     font-weight: 600;
-    will-change: transform;
 }
 
 .btn-primary {
@@ -693,7 +687,6 @@ section h2::after {
     padding: 2rem;
     box-shadow: 0 24px 60px rgba(139, 92, 246, 0.06);
     transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow), background-color var(--transition-base);
-    will-change: transform, box-shadow;
 }
 
 .skill-category:hover {
@@ -769,7 +762,6 @@ section h2::after {
     transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow), background-color var(--transition-base);
     display: flex;
     flex-direction: column;
-    will-change: transform, box-shadow;
 }
 
 .project-card:hover {
@@ -851,15 +843,16 @@ section h2::after {
 
 .wedding-card-bow {
     position: absolute;
-    top: 12px;
-    right: 20px;
-    z-index: 1;
+    top: 9px;
+    left: 50%;
+    z-index: 2;
     width: 9px;
     height: 9px;
     border: 1px solid #d7b76b;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 25%, #e8c879 0 12%, #8d2639 42%, #4c1422 100%);
     box-shadow: 0 2px 5px rgba(45, 20, 24, 0.48);
+    transform: translateX(-50%);
     transition: transform var(--transition-base);
 }
 
@@ -887,7 +880,28 @@ section h2::after {
 }
 
 .wedding-project-card:hover .wedding-card-bow {
-    transform: rotate(-10deg) translateY(-2px);
+    transform: translateX(-50%) translateY(-2px) rotate(-8deg);
+}
+
+.wedding-card-bow-tail {
+    position: absolute;
+    top: 6px;
+    z-index: 0;
+    width: 8px;
+    height: 13px;
+    border: 1px solid #bd9955;
+    background: linear-gradient(90deg, #481320, #a52e43 55%, #571624);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+}
+
+.wedding-card-bow-tail-left {
+    left: -1px;
+    transform: rotate(12deg);
+}
+
+.wedding-card-bow-tail-right {
+    right: -1px;
+    transform: rotate(-12deg);
 }
 
 /* Projects Preview Section */
@@ -1410,7 +1424,6 @@ section h2::after {
 .flow-element {
     opacity: 0;
     transform: translate3d(0, 60px, 0);
-    will-change: transform, opacity;
 }
 
 .flow-element.flow-in {
@@ -1465,6 +1478,10 @@ section h2.flow-in {
         opacity: 1;
         transform: none;
         animation: none;
+    }
+
+    .wedding-project-card:hover .wedding-card-bow {
+        transform: translateX(-50%);
     }
 }
 
@@ -1622,6 +1639,5 @@ section h2.flow-in {
 /* Smoothness polish */
 body { animation: pageFadeIn 0.5s ease-out; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
-.project-card, .skill-category, .flow-element, .navbar { will-change: transform; backface-visibility: hidden; }
 img { content-visibility: auto; }
 @media (prefers-reduced-motion: reduce) { body { animation: none; } }
