@@ -841,6 +841,51 @@ section h2::after {
     text-align: center;
 }
 
+.wedding-project-card .project-image {
+    position: relative;
+}
+
+.wedding-card-bow {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border: 1px solid #d7b76b;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #e8c879 0 12%, #8d2639 42%, #4c1422 100%);
+    box-shadow: 0 2px 5px rgba(45, 20, 24, 0.48);
+    transition: transform var(--transition-base);
+}
+
+.wedding-card-bow::before,
+.wedding-card-bow::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    width: 13px;
+    height: 10px;
+    border: 1px solid #bd9955;
+    border-radius: 75% 35% 65% 35%;
+    background: linear-gradient(135deg, #b83a4e 0%, #7c1f32 52%, #481320 100%);
+    box-shadow: inset 1px 1px 2px rgba(255, 235, 184, 0.34), 0 2px 4px rgba(45, 20, 24, 0.38);
+}
+
+.wedding-card-bow::before {
+    right: 4px;
+    transform: rotate(25deg);
+}
+
+.wedding-card-bow::after {
+    left: 4px;
+    transform: scaleX(-1) rotate(25deg);
+}
+
+.wedding-project-card:hover .wedding-card-bow {
+    transform: rotate(-10deg) translateY(-2px);
+}
+
 /* Projects Preview Section */
 .projects-preview {
     background: transparent;
